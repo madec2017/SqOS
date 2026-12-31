@@ -376,3 +376,153 @@ input[filename], button[save-file] {
 .terminal-input::before {
     content: '$';
 }
+/* SqOS desktop and taskbar refresh */
+:root { color-scheme: light; }
+html, body { width: 100%; min-height: 100%; overflow: hidden; }
+body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+[os-interface] { position: fixed; inset: 0; width: 100%; min-height: 100vh; overflow: hidden; }
+[login] { width: min(420px, calc(100vw - 32px)); min-height: 260px; height: auto; margin: 10vh auto 0; padding: 30px; gap: 16px; justify-content: center; background: #f7fbff; box-shadow: 0 18px 70px #07152c55; color: #152033; }
+[login] h1 { font-size: 2rem; }
+[login] label { text-align: left; }
+[login] input { text-align: left; width: 100%; }
+[login] button { background: #1769d2; color: white; font-weight: 700; cursor: pointer; }
+
+[toolbar] { box-sizing: border-box; min-height: 54px; padding: 7px 12px; background: #10131bd9; border: 1px solid #ffffff20; border-radius: 14px; color: #f8fafc; backdrop-filter: blur(18px); }
+[toolbar] #session-note, [toolbar] #use { color: #e8eef8; font-size: .9rem; }
+[toolbar] #use { font-weight: 700; }
+[toolbar] [buttons] button { border: 0; min-height: 38px; }
+
+#taskbar {
+    --taskbar-scale: 1;
+    position: fixed;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(7px * var(--taskbar-scale));
+    box-sizing: border-box;
+    width: max-content;
+    height: auto;
+    min-width: 0;
+    padding: calc(7px * var(--taskbar-scale));
+    margin: 0;
+    border: 1px solid #ffffff2b;
+    color: #fff;
+    background: #111827e8;
+    box-shadow: 0 10px 36px #0005;
+    backdrop-filter: blur(20px) saturate(1.25);
+    transform: none;
+    transition: left .16s ease, top .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+#taskbar button { display: grid; place-items: center; flex: 0 0 auto; width: calc(44px * var(--taskbar-scale)); height: calc(44px * var(--taskbar-scale)); min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: calc(8px * var(--taskbar-scale)); color: inherit; background: #ffffff12; cursor: pointer; font-size: calc(19px * var(--taskbar-scale)); transition: transform .14s ease, background-color .14s ease; }
+#taskbar button:hover { transform: translateY(-2px); background: #ffffff27; }
+#taskbar .taskbar-start { background: #1769d2; }
+#taskbar .taskbar-grab { display: grid; place-items: center; width: calc(24px * var(--taskbar-scale)); height: calc(38px * var(--taskbar-scale)); color: #d6e0ef; cursor: grab; touch-action: none; user-select: none; }
+#taskbar .taskbar-grab:active { cursor: grabbing; }
+#taskbar.taskbar-keyboard-move .taskbar-grab { outline: 2px solid #64b5ff; border-radius: 5px; }
+#taskbar[data-style="macos"] { gap: calc(8px * var(--taskbar-scale)); padding: calc(9px * var(--taskbar-scale)) calc(12px * var(--taskbar-scale)); border-radius: calc(22px * var(--taskbar-scale)); background: #10131bc9; box-shadow: 0 12px 34px #0006, inset 0 1px #ffffff30; }
+#taskbar[data-style="macos"] button { width: calc(48px * var(--taskbar-scale)); height: calc(48px * var(--taskbar-scale)); border-radius: calc(14px * var(--taskbar-scale)); background: transparent; font-size: calc(23px * var(--taskbar-scale)); }
+#taskbar[data-style="macos"] button:hover { transform: translateY(-7px) scale(1.08); background: #ffffff19; }
+#taskbar[data-style="macos"] .taskbar-start { color: #8dc8ff; }
+#taskbar[data-style="macos"] .taskbar-grab { width: calc(18px * var(--taskbar-scale)); }
+
+/* Edge docking: full rails on edge selections; corner selections remain compact. */
+#taskbar[data-detached="false"][data-style="windows10"][data-position="top"],
+#taskbar[data-detached="false"][data-style="windows10"][data-position="bottom"] { left: 0; right: 0; width: 100%; justify-content: flex-start; }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="top"] { top: 0; bottom: auto; }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="bottom"] { bottom: 0; top: auto; }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="left"],
+#taskbar[data-detached="false"][data-style="windows10"][data-position="right"] { top: 0; bottom: 0; height: 100%; flex-direction: column; justify-content: flex-start; width: auto; }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="left"] { left: 0; right: auto; }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="right"] { right: 0; left: auto; }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="left"] .taskbar-grab,
+#taskbar[data-detached="false"][data-style="windows10"][data-position="right"] .taskbar-grab,
+#taskbar[data-style="macos"][data-position="left"] .taskbar-grab,
+#taskbar[data-style="macos"][data-position="right"] .taskbar-grab { transform: rotate(90deg); }
+
+#taskbar[data-detached="false"][data-position="top-left"], #taskbar[data-detached="false"][data-position="top"], #taskbar[data-detached="false"][data-position="top-right"] { top: 12px; bottom: auto; }
+#taskbar[data-detached="false"][data-position="top-left"] { left: 12px; right: auto; }
+#taskbar[data-detached="false"][data-position="top-right"] { right: 12px; left: auto; }
+#taskbar[data-detached="false"][data-position="bottom-left"], #taskbar[data-detached="false"][data-position="bottom"], #taskbar[data-detached="false"][data-position="bottom-right"] { bottom: 12px; top: auto; }
+#taskbar[data-detached="false"][data-position="bottom-left"] { left: 12px; right: auto; }
+#taskbar[data-detached="false"][data-position="bottom-right"] { right: 12px; left: auto; }
+#taskbar[data-detached="false"][data-position="left"] { left: 12px; right: auto; top: 50%; bottom: auto; transform: translateY(-50%); }
+#taskbar[data-detached="false"][data-position="right"] { right: 12px; left: auto; top: 50%; bottom: auto; transform: translateY(-50%); }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="top"], #taskbar[data-detached="false"][data-style="windows10"][data-position="bottom"] { left: 0; right: 0; }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="left"], #taskbar[data-detached="false"][data-style="windows10"][data-position="right"] { top: 0; bottom: 0; }
+
+#taskbar[data-style="macos"][data-position="top"], #taskbar[data-style="macos"][data-position="bottom"] { left: 50%; right: auto; transform: translateX(-50%); }
+#taskbar[data-style="macos"][data-position="top-left"], #taskbar[data-style="macos"][data-position="bottom-left"] { left: 16px; right: auto; }
+#taskbar[data-style="macos"][data-position="top-right"], #taskbar[data-style="macos"][data-position="bottom-right"] { right: 16px; left: auto; }
+#taskbar[data-style="macos"][data-position="left"], #taskbar[data-style="macos"][data-position="right"] { flex-direction: column; top: 50%; bottom: auto; }
+#taskbar[data-style="macos"][data-position="left"] { left: 16px; right: auto; transform: translateY(-50%); }
+#taskbar[data-style="macos"][data-position="right"] { right: 16px; left: auto; transform: translateY(-50%); }
+#taskbar[data-style="macos"][data-position="top-left"], #taskbar[data-style="macos"][data-position="top"], #taskbar[data-style="macos"][data-position="top-right"] { top: 16px; bottom: auto; }
+#taskbar[data-style="macos"][data-position="bottom-left"], #taskbar[data-style="macos"][data-position="bottom"], #taskbar[data-style="macos"][data-position="bottom-right"] { bottom: 16px; top: auto; }
+#taskbar[data-detached="true"] { right: auto; bottom: auto; transform: none; width: max-content; height: auto; flex-direction: row; border-radius: 18px; }
+#taskbar[data-detached="true"][data-position="left"], #taskbar[data-detached="true"][data-position="right"] { flex-direction: column; }
+#taskbar button:focus-visible, #taskbar .taskbar-grab:focus-visible, [toolbar] button:focus-visible { outline: 2px solid #79c1ff; outline-offset: 2px; }
+
+#start-menu { position: fixed; z-index: 1100; top: 66px; bottom: auto; left: 12px; width: 230px; height: auto; margin: 0; padding: 8px; border: 1px solid #ffffff24; border-radius: 14px; background: #10131bf2; box-shadow: 0 14px 38px #0006; }
+#start-menu button { display: block; min-height: 42px; border-radius: 8px; }
+#start-menu button:hover { background: #ffffff18; }
+
+.settings-panel { position: fixed; z-index: 2100; top: 66px; right: 14px; width: min(340px, calc(100vw - 28px)); padding: 20px; border: 1px solid #ffffff26; border-radius: 18px; color: #eef3fb; background: #151a24f5; box-shadow: 0 18px 54px #0008; backdrop-filter: blur(24px); }
+.settings-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.settings-heading h2 { font-size: 1.35rem; }
+.settings-heading button { width: 34px; height: 34px; border: 0; border-radius: 9px; color: inherit; background: #ffffff17; cursor: pointer; }
+.settings-panel .eyebrow { margin-bottom: 4px; color: #84bfff; letter-spacing: .12em; font-size: .65rem; font-weight: 700; }
+.settings-panel label { display: flex; justify-content: space-between; margin: 13px 0 7px; color: #dce4ef; font-size: .88rem; font-weight: 600; }
+.settings-panel select { width: 100%; height: 40px; padding: 0 10px; border: 1px solid #ffffff22; border-radius: 9px; color: #fff; background: #252c39; }
+.settings-panel input[type="range"] { width: 100%; accent-color: #59a7ff; }
+.settings-actions { display: flex; gap: 8px; margin-top: 16px; }
+.settings-actions button { min-height: 40px; flex: 1; border: 0; border-radius: 9px; font-weight: 700; cursor: pointer; }
+.settings-actions .primary-action { color: #fff; background: #1769d2; }
+.settings-actions .secondary-action { color: #eff6ff; background: #ffffff18; }
+.settings-actions button:disabled { opacity: .45; cursor: not-allowed; }
+.settings-hint { margin-top: 13px; color: #aeb9ca; font-size: .76rem; line-height: 1.45; }
+
+[window] { z-index: 200; min-width: 280px; min-height: 170px; max-width: calc(100vw - 16px); max-height: calc(100vh - 76px); overflow: auto; resize: both; border: 1px solid #00000035; border-radius: 10px; background: white; box-shadow: 0 14px 42px #0005; }
+[window-content] { min-height: 0; height: calc(100% - 45px); overflow: auto; }
+[window].maximized { max-width: none; max-height: none; }
+.titlebar { min-height: 44px; }
+.titlebar .title { min-height: 44px; }
+.titlebar .buttons button { min-height: 34px; min-width: 34px; }
+body, button, input, select, textarea { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+@media (max-width: 650px) {
+    [toolbar] { right: 8px; left: 8px; margin: 4px; padding: 5px 8px; }
+    [toolbar] #session-note { display: none; }
+    #taskbar[data-style="windows10"][data-detached="false"][data-position="top"], #taskbar[data-style="windows10"][data-detached="false"][data-position="bottom"] { overflow-x: auto; justify-content: flex-start; }
+    #taskbar[data-style="windows10"][data-detached="false"][data-position="left"], #taskbar[data-style="windows10"][data-detached="false"][data-position="right"] { overflow-y: auto; }
+    #taskbar[data-detached="true"] { max-width: calc(100vw - 12px); overflow: auto; }
+    #taskbar[data-detached="true"] button { width: calc(38px * var(--taskbar-scale)); height: calc(38px * var(--taskbar-scale)); }
+    .settings-panel { top: 62px; right: 8px; }
+    [window] { min-width: 250px; }
+}
+
+/* Semantic markup equivalents for the repaired login and desktop containers */
+[os-interface] { background: linear-gradient(135deg, #172b56 0%, #396caf 48%, #122044 100%); }
+[login] { display: flex; flex-direction: column; }
+[login] input { padding: 12px 14px; border: 1px solid #b9cbe0; border-radius: 10px; background: #fff; color: #182235; font-size: 1rem; }
+[login] button { min-height: 46px; border: 0; border-radius: 10px; font-size: 1rem; }
+
+/* Dock transitions should not lag behind a selected edge or pointer movement. */
+#taskbar { transition: background-color .16s ease, box-shadow .16s ease; }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="top"] { top: 0; bottom: auto; left: 0; right: 0; width: 100%; transform: none; }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="bottom"] { bottom: 0; top: auto; left: 0; right: 0; width: 100%; transform: none; }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="left"] { left: 0; right: auto; top: 0; bottom: 0; height: 100%; transform: none; }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="right"] { right: 0; left: auto; top: 0; bottom: 0; height: 100%; transform: none; }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="top-left"], #taskbar[data-detached="false"][data-style="windows10"][data-position="top-right"] { top: 12px; bottom: auto; transform: none; }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="bottom-left"], #taskbar[data-detached="false"][data-style="windows10"][data-position="bottom-right"] { bottom: 12px; top: auto; transform: none; }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="top-left"], #taskbar[data-detached="false"][data-style="windows10"][data-position="bottom-left"] { left: 12px; right: auto; }
+#taskbar[data-detached="false"][data-style="windows10"][data-position="top-right"], #taskbar[data-detached="false"][data-style="windows10"][data-position="bottom-right"] { right: 12px; left: auto; }
+#taskbar[data-detached="false"][data-style="macos"][data-position="top-left"], #taskbar[data-detached="false"][data-style="macos"][data-position="top-right"], #taskbar[data-detached="false"][data-style="macos"][data-position="bottom-left"], #taskbar[data-detached="false"][data-style="macos"][data-position="bottom-right"] { transform: none; }
+#taskbar[data-detached="false"][data-style="macos"][data-position="left"], #taskbar[data-detached="false"][data-style="macos"][data-position="right"] { top: 50%; bottom: auto; transform: translateY(-50%); }
+@media (max-width: 650px) {
+    #taskbar[data-style="macos"][data-position="top"], #taskbar[data-style="macos"][data-position="bottom"],
+    #taskbar[data-style="macos"][data-position="top-left"], #taskbar[data-style="macos"][data-position="top-right"],
+    #taskbar[data-style="macos"][data-position="bottom-left"], #taskbar[data-style="macos"][data-position="bottom-right"] { max-width: calc(100vw - 20px); overflow-x: auto; }
+    #taskbar[data-style="macos"][data-position="left"], #taskbar[data-style="macos"][data-position="right"] { max-height: calc(100vh - 24px); overflow-y: auto; }
+}
+#taskbar[data-detached="true"][data-style="macos"] { transform: none; }

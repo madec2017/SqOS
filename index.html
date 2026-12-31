@@ -3,85 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#10131b">
+    <title>SqOS — Web Desktop</title>
     <link rel="stylesheet" href="src/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
-    <div login><h1>Login</h1>
-        <div>
-            <label for="username">Username:</label>
-            <input type="text" name="username" id="username" value="" /><br>
-        </div>
-        <button id="login">Login</button>
-    </div>
-    <div os-interface class="hidden">
-        <div toolbar>
-            
-            <div buttons>
-                <button open-startmenu><i class="fa-solid fa-window-maximize"></i> Square OS</button>
-                
-                <button open-settings><i class="fa-solid fa-cog"></i></button>
-                <button id="fullscreen-toggle"><i class="fa-solid fa-expand"></i></button>
-            </div>
-            <p style="color: white;">new session each time for extra security</p>
-            <p id="use" style="color: white;">dr</div> 
-            <div startmenu class="hidden">
-                <div>
-                    <div>
-                        <button id="calc">Calculator</button>
-                    </div>
-                    <div>
-                        <button id="notepad">Notepad</button>
-                    </div>
-                    <div>
-                        <button id="text-editor">Text Editor</button>
-                    </div>
-                    <div>
-                        <button id="terminal">Terminal</button>
-                    </div>
-                    <div>
-                        <button id="paint">Paint</button>
-                    </div>
-                    <div>
-                        <button id="explorer">File Explorer</button>
-                    </div>
-                </div> 
-            </div>
-            <div dock>
-                <div>
-                    <button id="calc2"><i class="fa-solid fa-calculator"></i></button>
-                </div>
-                <div>
-                    <button id="notepad2"><i class="fa-solid fa-note-sticky"></i></button>
-                </div>
-                <div>
-                    <button id="text-editor2"><i class="fa-solid fa-code"></i></button>
-                </div>
-                <div>
-                    <button id="terminal2"><i class="fa-solid fa-terminal"></i></button>
-                </div>
-                <div>
-                    <button id="paint2"><i class="fa-solid fa-brush"></i></button>
-                </div>
-                <div>
-                    <button id="explorer2"><i class="fa-regular fa-folder"></i></button>
-                </div>
-                <div>
-                    <button id="chat-launch"><i class="fa-solid fa-comments"></i></button>
-                </div>
-            </div>
-        </div>
-      
+    <main>
+        <section login aria-label="Sign in to SqOS">
+            <h1>Welcome to SqOS</h1>
+            <label for="username">Choose a username</label>
+            <input type="text" name="username" id="username" maxlength="32" autocomplete="nickname" required>
+            <button id="login" type="button">Enter desktop</button>
+        </section>
 
-    </div>
-    <!-- Firebase SDK -->
-    <!-- compat (namespaced) SDKs -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.1/firebase-database-compat.js"></script>
+        <section os-interface class="hidden" aria-label="SqOS desktop">
+            <header toolbar>
+                <div buttons>
+                    <button type="button" open-startmenu aria-expanded="false" aria-controls="start-menu"><i class="fa-solid fa-window-maximize" aria-hidden="true"></i><span> SqOS</span></button>
+                    <button type="button" id="open-taskbar-settings" aria-label="Taskbar settings" title="Taskbar settings"><i class="fa-solid fa-sliders" aria-hidden="true"></i></button>
+                    <button type="button" id="fullscreen-toggle" aria-label="Toggle fullscreen" title="Toggle fullscreen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+                </div>
+                <p id="session-note">Your desktop is saved on this device</p>
+                <p id="use" aria-live="polite"></p>
+            </header>
 
-    <!-- Your JS -->
+            <nav id="start-menu" startmenu class="hidden" aria-label="Applications">
+                <button type="button" id="calc">Calculator</button>
+                <button type="button" id="notepad">Notepad</button>
+                <button type="button" id="text-editor">Text Editor</button>
+                <button type="button" id="terminal">Terminal</button>
+                <button type="button" id="paint">Paint</button>
+                <button type="button" id="explorer">File Explorer</button>
+            </nav>
+
+            <nav id="taskbar" dock data-style="windows10" data-position="bottom" aria-label="Taskbar">
+                <button type="button" class="taskbar-start" id="taskbar-start" aria-label="Open application menu" title="Start"><i class="fa-brands fa-windows" aria-hidden="true"></i></button>
+                <button type="button" id="calc2" aria-label="Calculator" title="Calculator"><i class="fa-solid fa-calculator" aria-hidden="true"></i></button>
+                <button type="button" id="notepad2" aria-label="Notepad" title="Notepad"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i></button>
+                <button type="button" id="text-editor2" aria-label="Text Editor" title="Text Editor"><i class="fa-solid fa-code" aria-hidden="true"></i></button>
+                <button type="button" id="terminal2" aria-label="Terminal" title="Terminal"><i class="fa-solid fa-terminal" aria-hidden="true"></i></button>
+                <button type="button" id="paint2" aria-label="Paint" title="Paint"><i class="fa-solid fa-brush" aria-hidden="true"></i></button>
+                <button type="button" id="explorer2" aria-label="File Explorer" title="File Explorer"><i class="fa-regular fa-folder" aria-hidden="true"></i></button>
+                <button type="button" id="chat-launch" aria-label="Square Chat" title="Square Chat"><i class="fa-solid fa-comments" aria-hidden="true"></i></button>
+                <span class="taskbar-grab" data-drag-handle role="button" tabindex="0" aria-label="Drag to detach and move taskbar" title="Drag to detach and move"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></span>
+            </nav>
+
+            <aside id="taskbar-settings" class="settings-panel hidden" aria-labelledby="taskbar-settings-title">
+                <div class="settings-heading">
+                    <div><p class="eyebrow">PERSONALIZATION</p><h2 id="taskbar-settings-title">Taskbar</h2></div>
+                    <button type="button" data-close-settings aria-label="Close settings"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                </div>
+                <label for="taskbar-style">Style</label>
+                <select id="taskbar-style">
+                    <option value="windows10">Windows 10</option>
+                    <option value="macos">macOS</option>
+                </select>
+                <label for="taskbar-position">Attach to</label>
+                <select id="taskbar-position">
+                    <option value="top-left">Top left</option>
+                    <option value="top">Top</option>
+                    <option value="top-right">Top right</option>
+                    <option value="right">Right</option>
+                    <option value="bottom-right">Bottom right</option>
+                    <option value="bottom" selected>Bottom</option>
+                    <option value="bottom-left">Bottom left</option>
+                    <option value="left">Left</option>
+                </select>
+                <label for="taskbar-size">Size <output id="taskbar-size-value">100%</output></label>
+                <input id="taskbar-size" type="range" min="70" max="150" step="5" value="100">
+                <div class="settings-actions">
+                    <button type="button" class="secondary-action" id="taskbar-detach"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i> Detach</button>
+                    <button type="button" class="primary-action" id="taskbar-attach"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i> Attach to edge</button>
+                </div>
+                <p class="settings-hint">Drag the grip on the taskbar to move it freely. Pick any edge or corner to snap it back.</p>
+            </aside>
+        </section>
+    </main>
+
     <script src="src/login-page.js"></script>
     <script src="src/index.js"></script>
+    <script src="src/taskbar.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.1/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.1/firebase-database-compat.js" defer></script>
 </body>
 </html>

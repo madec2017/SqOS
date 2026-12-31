@@ -1,15 +1,25 @@
-var username = document.getElementById('username');
-var loginbtn = document.getElementById('login');
-var osinterface = document.querySelector('div[os-interface]')
-var logindiv = document.querySelector('div[login]')
-loginbtn.addEventListener('click', () => {
-  if (username.value == "") {
-    console.log('Cannot Login')
-  } else {
-    commands.changename(username.value)
-    logindiv.classList.add('hidden')
-    osinterface.classList.remove('hidden')
-    logindiv.style.display = "none";
-  }
-  
-})
+const usernameInput = document.getElementById('username');
+const loginButton = document.getElementById('login');
+const osInterface = document.querySelector('[os-interface]');
+const loginPanel = document.querySelector('[login]');
+
+function enterDesktop() {
+    const username = usernameInput.value.trim();
+    if (!username) {
+        usernameInput.setCustomValidity('Please enter a username.');
+        usernameInput.reportValidity();
+        usernameInput.focus();
+        return;
+    }
+    usernameInput.setCustomValidity('');
+    commands.changename(username);
+    loginPanel.classList.add('hidden');
+    osInterface.classList.remove('hidden');
+    loginPanel.style.display = 'none';
+}
+
+loginButton?.addEventListener('click', enterDesktop);
+usernameInput?.addEventListener('input', () => usernameInput.setCustomValidity(''));
+usernameInput?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') enterDesktop();
+});

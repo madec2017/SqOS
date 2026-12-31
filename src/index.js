@@ -10,13 +10,13 @@ document.addEventListener('contextmenu', function(e) {
             <p>Feature not available</p>
             <button onclick="this.closest('dialog').close()">close</button>
         `;
-        document.querySelector('div[os-interface]').appendChild(dialog);
+        document.querySelector('[os-interface]').appendChild(dialog);
     }
 
     dialog.showModal();
 }, false);
 const commands = {
-    help: () => 'Available commands: help, echo, date, clear, about, whoami, changename, divinfo, crash',
+    help: () => 'Available commands: help, echo, date, clear, about, whoami, changename, divinfo',
     echo: (args) => args.join(' '),
     date: () => new Date().toString(),
     divinfo: (args) => {
@@ -40,23 +40,18 @@ const commands = {
             allItems();
         }               
     },
-    clear: () => { terminalOutput.innerHTML = ''; return ''; },
+    clear: () => { document.querySelectorAll('.terminal-output').forEach(output => { output.textContent = ''; }); return ''; },
     about: () => 'Square OS Terminal v1.0',
     whoami: () => `${localStorage.getItem('user')}`,
     changename: (user) => {
-        localStorage.setItem('user', user);
-        document.querySelector('#use').innerHTML = user;
-        return `Username changed to ${user}`;
+        const safeUser = String(Array.isArray(user) ? user.join(' ') : user).trim().slice(0, 32) || 'User';
+        localStorage.setItem('user', safeUser);
+        const usernameLabel = document.querySelector('#use');
+        if (usernameLabel) usernameLabel.textContent = safeUser;
+        return `Username changed to ${safeUser}`;
         
     },
-    crash: () => {
-        
-        setInterval(() => {
-            i = document.querySelectorAll('*').length ;
-            i--
-            document.querySelectorAll('*')[i].remove()
-        }, 512)
-    }
+    crash: () => 'The destructive crash command has been disabled.'
 };
 document.addEventListener('DOMContentLoaded', () => {
     createWindow('Release notes', `<div release>
@@ -144,15 +139,17 @@ document.addEventListener('DOMContentLoaded', () => {
       
     document.getElementById('chat-launch')?.addEventListener('click', openChatApp);
 
-    localStorage.setItem('user', `user${Math.floor(Math.random() * 20) + 1}`)
+    const username = localStorage.getItem('user') || `user${Math.floor(Math.random() * 20) + 1}`;
+    localStorage.setItem('user', username);
     const startMenuBtn = document.querySelector('button[open-startmenu]');
-    const startMenu = document.querySelector('div[startmenu]');
-    const username = localStorage.getItem('user');
-    document.querySelector('#use').innerHTML = username;
+    const startMenu = document.querySelector('[startmenu]');
+    const usernameLabel = document.querySelector('#use');
+    if (usernameLabel) usernameLabel.textContent = username;
     // Start menu functionality
-    startMenuBtn.addEventListener('click', (e) => {
+    startMenuBtn?.addEventListener('click', (e) => {
         e.stopPropagation();
-        startMenu.classList.toggle('hidden');
+        startMenu?.classList.toggle('hidden');
+        startMenuBtn.setAttribute('aria-expanded', String(!startMenu?.classList.contains('hidden')));
     });
 
     // Fullscreen toggle button functionality
@@ -166,8 +163,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Close start menu when clicking outside
     document.addEventListener('click', (e) => {
-        if (!startMenu.classList.contains('hidden') && !startMenu.contains(e.target) && e.target !== startMenuBtn) {
+        if (startMenu && !startMenu.classList.contains('hidden') && !startMenu.contains(e.target) && !startMenuBtn?.contains(e.target)) {
             startMenu.classList.add('hidden');
+            startMenuBtn?.setAttribute('aria-expanded', 'false');
         }
     });
 
@@ -183,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
         createWindow('Notepad', '<button save-file>Save</button><input filename placeholder="Filename"></input><textarea placeholder="Start typing here..." style="width: 98%; height: 98%;"></textarea>');
         // Wait for the window to be added to the DOM
         setTimeout(() => {
-            const osInterface = document.querySelector('div[os-interface]');
+            const osInterface = document.querySelector('[os-interface]');
             const lastWindow = osInterface.querySelector('div[window]:last-child');
             if (!lastWindow) return;
             const saveBtn = lastWindow.querySelector('button[save-file]');
@@ -225,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Wait for the window to be added to the DOM
         setTimeout(() => {
-            const osInterface = document.querySelector('div[os-interface]');
+            const osInterface = document.querySelector('[os-interface]');
             const lastWindow = osInterface.querySelector('div[window]:last-child');
             if (!lastWindow) return;
             const terminalOutput = lastWindow.querySelector('.terminal-output');
@@ -251,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const input = terminalInput.value.trim();
                 if (!input) return;
                 terminalOutput.innerHTML += `<div><span style="color:lime;">$</span> ${escapeHTML(input)}</div>`;
-                const [cmd, ...args] = input.split(' ');
+                const [cmd, ...args] = input.split(/\s+/);
                 let result = '';
                 if (commands[cmd]) {
                     result = commands[cmd](args);
@@ -289,7 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `);
         setTimeout(() => {
-            const osInterface = document.querySelector('div[os-interface]');
+            const osInterface = document.querySelector('[os-interface]');
             const lastWindow = osInterface.querySelector('div[window]:last-child');
             if (!lastWindow) return;
             const canvas = lastWindow.querySelector('#paint-canvas');
@@ -334,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
             createWindow('Notepad', '<button save-file>Save</button><input filename placeholder="Filename"></input><textarea placeholder="Start typing here..." style="width: 98%; height: 98%;"></textarea>');
             // Wait for the window to be added to the DOM
             setTimeout(() => {
-                const osInterface = document.querySelector('div[os-interface]');
+                const osInterface = document.querySelector('[os-interface]');
                 const lastWindow = osInterface.querySelector('div[window]:last-child');
                 if (!lastWindow) return;
                 const saveBtn = lastWindow.querySelector('button[save-file]');
@@ -376,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
             // Wait for the window to be added to the DOM
             setTimeout(() => {
-                const osInterface = document.querySelector('div[os-interface]');
+                const osInterface = document.querySelector('[os-interface]');
                 const lastWindow = osInterface.querySelector('div[window]:last-child');
                 if (!lastWindow) return;
                 const terminalOutput = lastWindow.querySelector('.terminal-output');
@@ -402,7 +400,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const input = terminalInput.value.trim();
                     if (!input) return;
                     terminalOutput.innerHTML += `<div><span style="color:lime;">$</span> ${escapeHTML(input)}</div>`;
-                    const [cmd, ...args] = input.split(' ');
+                    const [cmd, ...args] = input.split(/\s+/);
                     let result = '';
                     if (commands[cmd]) {
                         result = commands[cmd](args);
@@ -440,7 +438,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `);
             setTimeout(() => {
-                const osInterface = document.querySelector('div[os-interface]');
+                const osInterface = document.querySelector('[os-interface]');
                 const lastWindow = osInterface.querySelector('div[window]:last-child');
                 if (!lastWindow) return;
                 const canvas = lastWindow.querySelector('#paint-canvas');
@@ -486,49 +484,36 @@ function initializeWindows() {
     });
 }
 
-function makeWindowDraggable(window) {
-    const titlebar = window.querySelector('.titlebar');
-    let isDragging = false;
-    let offsetX = 0;
-    let offsetY = 0;
+function makeWindowDraggable(windowElement) {
+    const titlebar = windowElement.querySelector('.titlebar');
+    if (!titlebar || titlebar.dataset.dragReady === 'true') return;
+    titlebar.dataset.dragReady = 'true';
+    let drag = null;
 
-    // Remove any existing event listeners to prevent duplicates
-    titlebar.removeEventListener('pointerdown', titlebar._dragHandler);
-    
-    // Create new drag handler
-    titlebar._dragHandler = (e) => {
-        if (e.target.closest('.buttons')) return; // Don't drag when clicking buttons
-        
-        isDragging = true;
-        offsetX = e.clientX - window.offsetLeft;
-        offsetY = e.clientY - window.offsetTop;
-        window.style.position = 'fixed';
-        bringToFront(window);
+    titlebar.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0 || event.target.closest('.buttons')) return;
+        const rect = windowElement.getBoundingClientRect();
+        drag = { pointerId: event.pointerId, offsetX: event.clientX - rect.left, offsetY: event.clientY - rect.top };
+        windowElement.style.position = 'fixed';
+        windowElement.style.margin = '0';
+        bringToFront(windowElement);
         document.body.style.userSelect = 'none';
-    };
-
-    titlebar.addEventListener('pointerdown', titlebar._dragHandler);
-
-    // Global mouse move and up handlers
-    const handleMouseMove = (e) => {
-        if (isDragging) {
-            window.style.left = (e.clientX - offsetX) + 'px';
-            window.style.top = (e.clientY - offsetY) + 'px';
-        }
-    };
-
-    const handleMouseUp = () => {
-        isDragging = false;
+        titlebar.setPointerCapture?.(event.pointerId);
+    });
+    titlebar.addEventListener('pointermove', (event) => {
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        const maxLeft = Math.max(0, globalThis.innerWidth - windowElement.offsetWidth);
+        const maxTop = Math.max(0, globalThis.innerHeight - windowElement.offsetHeight);
+        windowElement.style.left = `${Math.max(0, Math.min(event.clientX - drag.offsetX, maxLeft))}px`;
+        windowElement.style.top = `${Math.max(0, Math.min(event.clientY - drag.offsetY, maxTop))}px`;
+    });
+    const stopDragging = (event) => {
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        drag = null;
         document.body.style.userSelect = '';
     };
-
-    // Remove existing global handlers if they exist
-    document.removeEventListener('pointermove', handleMouseMove);
-    document.removeEventListener('pointerup', handleMouseUp);
-    
-    // Add global handlers
-    document.addEventListener('pointermove', handleMouseMove);
-    document.addEventListener('pointerup', handleMouseUp);
+    titlebar.addEventListener('pointerup', stopDragging);
+    titlebar.addEventListener('pointercancel', stopDragging);
 }
 
 function makeWindowResizable(window) {
@@ -637,15 +622,16 @@ function createWindow(title, content) {
         </div>
     `;
     
-    const osInterface = document.querySelector('div[os-interface]');
+    const osInterface = document.querySelector('[os-interface]');
     osInterface.insertAdjacentHTML('beforeend', windowHTML);
     
     // Initialize the new window
     const newWindow = osInterface.lastElementChild;
     makeWindowDraggable(newWindow);
+    makeWindowResizable(newWindow);
     bringToFront(newWindow);
     // Close start menu
-    document.querySelector('div[startmenu]').classList.add('hidden');
+    document.querySelector('[startmenu]').classList.add('hidden');
 }
 
 function escapeHTML(str) {
